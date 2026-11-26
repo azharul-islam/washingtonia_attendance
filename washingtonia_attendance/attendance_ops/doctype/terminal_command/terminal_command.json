@@ -1,0 +1,212 @@
+{
+ "actions": [],
+ "autoname": "format:TCMD-{#####}",
+ "creation": "2026-11-26 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "batch",
+  "terminal",
+  "wire_id",
+  "line_no",
+  "kind",
+  "op",
+  "pin",
+  "effect_key",
+  "checksum",
+  "generation",
+  "axis",
+  "state",
+  "return_code",
+  "payload",
+  "device_response",
+  "attempts",
+  "sent_on",
+  "closed_on",
+  "reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "batch",
+   "fieldtype": "Data",
+   "label": "Batch",
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "terminal",
+   "fieldtype": "Link",
+   "label": "Terminal",
+   "options": "Attendance Terminal",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "wire_id",
+   "fieldtype": "Data",
+   "label": "Wire ID",
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "line_no",
+   "fieldtype": "Int",
+   "label": "Line"
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Data",
+   "label": "Command",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "pin",
+   "fieldtype": "Data",
+   "label": "PIN",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "checksum",
+   "fieldtype": "Data",
+   "label": "Template Checksum",
+   "hidden": 1
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Select",
+   "label": "State",
+   "options": "planned\nqueued\nsent\nacked\nunsupported\nfailed\nskipped\ncancelled\ndead",
+   "default": "queued",
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "return_code",
+   "fieldtype": "Int",
+   "label": "Return Code",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "payload",
+   "fieldtype": "Code",
+   "label": "Payload",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "device_response",
+   "fieldtype": "Code",
+   "label": "Device Response",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "attempts",
+   "fieldtype": "Int",
+   "label": "Attempts",
+   "default": "0"
+  },
+  {
+   "fieldname": "sent_on",
+   "fieldtype": "Datetime",
+   "label": "Sent On"
+  },
+  {
+   "fieldname": "closed_on",
+   "fieldtype": "Datetime",
+   "label": "Closed On"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason"
+  },
+  {
+   "fieldname": "op",
+   "fieldtype": "Data",
+   "label": "Op",
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "description": "Typed command identity. Logic reads this; Kind is display only."
+  },
+  {
+   "fieldname": "effect_key",
+   "fieldtype": "Data",
+   "label": "Effect Key",
+   "read_only": 1,
+   "description": "User name for a user line, checksum for a template line. Empty for queries."
+  },
+  {
+   "fieldname": "generation",
+   "fieldtype": "Int",
+   "label": "Generation",
+   "read_only": 1,
+   "description": "The device generation this line belongs to. Older claims are ignored."
+  },
+  {
+   "fieldname": "axis",
+   "fieldtype": "Data",
+   "label": "Dialect Axis",
+   "read_only": 1,
+   "hidden": 1,
+   "description": "The verb/form actually rendered, so a rejection flips the right axis."
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-26 06:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Attendance Ops",
+ "name": "Terminal Command",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "permlevel": 0
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "permlevel": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "search_fields": "terminal,batch,kind,pin,state",
+ "title_field": "kind"
+}

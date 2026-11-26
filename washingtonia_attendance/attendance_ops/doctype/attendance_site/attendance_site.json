@@ -1,0 +1,226 @@
+{
+ "actions": [],
+ "autoname": "field:site_name",
+ "creation": "2026-11-26 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "site_name",
+  "company",
+  "branch",
+  "timezone",
+  "project",
+  "default_shift_type",
+  "section_break_location",
+  "address",
+  "contact_name",
+  "contact_phone",
+  "access_notes",
+  "column_break_geo",
+  "latitude",
+  "longitude",
+  "geofence_radius_m",
+  "enforce_geofence",
+  "shift_location",
+  "section_break_supervisors",
+  "supervisors",
+  "section_break_lifecycle",
+  "active_from",
+  "active_to",
+  "disabled"
+ ],
+ "fields": [
+  {
+   "fieldname": "site_name",
+   "fieldtype": "Data",
+   "label": "Site Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "timezone",
+   "fieldtype": "Autocomplete",
+   "label": "Time Zone",
+   "options": "Asia/Qatar",
+   "default": "Asia/Qatar",
+   "reqd": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "description": "Optional: a workplace (nursery, head office) exists without a project."
+  },
+  {
+   "fieldname": "default_shift_type",
+   "fieldtype": "Link",
+   "label": "Default Shift Type",
+   "options": "Shift Type",
+   "description": "Applied to new shift assignments made from this site."
+  },
+  {
+   "fieldname": "section_break_location",
+   "fieldtype": "Section Break",
+   "label": "Location"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "contact_name",
+   "fieldtype": "Data",
+   "label": "Contact Name"
+  },
+  {
+   "fieldname": "contact_phone",
+   "fieldtype": "Data",
+   "label": "Contact Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "access_notes",
+   "fieldtype": "Small Text",
+   "label": "Access Notes",
+   "description": "Gate, security desk, parking."
+  },
+  {
+   "fieldname": "column_break_geo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": "7"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": "7"
+  },
+  {
+   "fieldname": "geofence_radius_m",
+   "fieldtype": "Int",
+   "label": "Geofence Radius (m)",
+   "default": "150",
+   "non_negative": 1,
+   "description": "Distance used to flag an out-of-radius punch. Evidence, not a block."
+  },
+  {
+   "fieldname": "enforce_geofence",
+   "fieldtype": "Check",
+   "label": "Enforce Geofence",
+   "default": "0",
+   "description": "Reserved and off in v1: a punch is flagged, never rejected."
+  },
+  {
+   "fieldname": "shift_location",
+   "fieldtype": "Link",
+   "label": "Shift Location",
+   "options": "Shift Location",
+   "read_only": 1,
+   "description": "Derived from the map pin so HRMS shift assignments have a location."
+  },
+  {
+   "fieldname": "section_break_supervisors",
+   "fieldtype": "Section Break",
+   "label": "Supervisors"
+  },
+  {
+   "fieldname": "supervisors",
+   "fieldtype": "Table",
+   "label": "Supervisors",
+   "options": "Site Supervisor"
+  },
+  {
+   "fieldname": "section_break_lifecycle",
+   "fieldtype": "Section Break",
+   "label": "Lifecycle"
+  },
+  {
+   "fieldname": "active_from",
+   "fieldtype": "Date",
+   "label": "Active From"
+  },
+  {
+   "fieldname": "active_to",
+   "fieldtype": "Date",
+   "label": "Active To"
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled",
+   "default": "0",
+   "description": "Hard stop: uploads from a terminal at this site are rejected."
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-26 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Attendance Ops",
+ "name": "Attendance Site",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "search_fields": "company,project,timezone",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "title_field": "site_name"
+}

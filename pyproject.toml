@@ -1,0 +1,23 @@
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "washingtonia_attendance"
+authors = [{ name = "Washingtonia Nursery" }]
+description = "ZKTeco ADMS push-protocol attendance gateway for Frappe/ERPNext"
+readme = "README.md"
+requires-python = ">=3.14"
+license = { text = "MIT" }
+dynamic = ["version"]
+keywords = ["frappe", "erpnext", "hrms", "zkteco", "adms", "attendance", "biometric"]
+
+[project.urls]
+Homepage = "https://github.com/azharul-islam/washingtonia_attendance"
+Repository = "https://github.com/azharul-islam/washingtonia_attendance"
+Issues = "https://github.com/azharul-islam/washingtonia_attendance/issues"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<17.0.0"
+erpnext = ">=16.0.0,<17.0.0"
+hrms = ">=16.0.0,<17.0.0"

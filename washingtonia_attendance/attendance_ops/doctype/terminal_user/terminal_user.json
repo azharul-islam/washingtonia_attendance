@@ -1,0 +1,225 @@
+{
+ "actions": [],
+ "autoname": "field:record_key",
+ "creation": "2026-11-26 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "record_key",
+  "terminal",
+  "pin",
+  "device_name",
+  "display_name",
+  "privilege",
+  "employee",
+  "employee_name",
+  "active",
+  "observed_on",
+  "source",
+  "sec_creds",
+  "credential_card",
+  "privilege_code",
+  "has_password",
+  "device_group",
+  "valid_from",
+  "valid_to",
+  "device_disabled",
+  "verify_mode"
+ ],
+ "fields": [
+  {
+   "fieldname": "record_key",
+   "fieldtype": "Data",
+   "label": "Record Key",
+   "unique": 1,
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "terminal",
+   "fieldtype": "Link",
+   "label": "Terminal",
+   "options": "Attendance Terminal",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "pin",
+   "fieldtype": "Data",
+   "label": "PIN",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "device_name",
+   "fieldtype": "Data",
+   "label": "Name on Terminal",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "display_name",
+   "fieldtype": "Data",
+   "label": "Display Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "privilege",
+   "fieldtype": "Select",
+   "label": "Privilege",
+   "options": "Normal User\nEnroller\nAdmin\nSuper Admin",
+   "default": "Normal User",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "retired_on",
+   "fieldtype": "Datetime",
+   "label": "Retired On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "retired_reason",
+   "fieldtype": "Small Text",
+   "label": "Retired Reason",
+   "read_only": 1
+  },
+  {
+   "fieldname": "observed_on",
+   "fieldtype": "Datetime",
+   "label": "Observed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "push\nquery",
+   "read_only": 1,
+   "default": "push"
+  },
+  {
+   "fieldname": "sec_creds",
+   "fieldtype": "Section Break",
+   "label": "Preserved Credentials"
+  },
+  {
+   "fieldname": "credential_card",
+   "fieldtype": "Data",
+   "label": "Card Number",
+   "hidden": 1
+  },
+  {
+   "fieldname": "privilege_code",
+   "fieldtype": "Data",
+   "label": "Privilege Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "has_password",
+   "fieldtype": "Check",
+   "label": "Password Present",
+   "read_only": 1
+  },
+  {
+   "fieldname": "device_group",
+   "fieldtype": "Data",
+   "label": "Access Group",
+   "read_only": 1
+  },
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Data",
+   "label": "Valid From",
+   "read_only": 1
+  },
+  {
+   "fieldname": "valid_to",
+   "fieldtype": "Data",
+   "label": "Valid To",
+   "read_only": 1
+  },
+  {
+   "fieldname": "device_disabled",
+   "fieldtype": "Data",
+   "label": "Disabled on Terminal",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verify_mode",
+   "fieldtype": "Data",
+   "label": "Verify Mode",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-26 06:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Attendance Ops",
+ "name": "Terminal User",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "title_field": "display_name",
+ "search_fields": "pin,device_name,employee_name"
+}

@@ -1,0 +1,1 @@
+user uid=4	cardno=	pin=3	password=	group=1	starttime=0	endtime=0	name=Test User	privilege=0	disable=0	verify=0

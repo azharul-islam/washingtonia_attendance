@@ -1,0 +1,176 @@
+{
+ "actions": [],
+ "autoname": "format:EBT-{#####}",
+ "creation": "2026-11-26 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "pin",
+  "modality",
+  "finger_index",
+  "algo_major",
+  "algo_minor",
+  "size",
+  "checksum",
+  "active",
+  "template_file",
+  "source_terminal",
+  "observed_generation",
+  "captured_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "pin",
+   "fieldtype": "Data",
+   "label": "PIN",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "modality",
+   "fieldtype": "Select",
+   "label": "Modality",
+   "options": "Fingerprint\nFace\nPalm",
+   "default": "Fingerprint",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "finger_index",
+   "fieldtype": "Int",
+   "label": "Slot",
+   "description": "Device No/FID (finger or face slot)."
+  },
+  {
+   "fieldname": "template_index",
+   "fieldtype": "Int",
+   "label": "Template Index",
+   "description": "Device Index (template within the slot)."
+  },
+  {
+   "fieldname": "algo_major",
+   "fieldtype": "Int",
+   "label": "Algorithm Major"
+  },
+  {
+   "fieldname": "algo_minor",
+   "fieldtype": "Int",
+   "label": "Algorithm Minor"
+  },
+  {
+   "fieldname": "format",
+   "fieldtype": "Int",
+   "label": "Format"
+  },
+  {
+   "fieldname": "valid",
+   "fieldtype": "Int",
+   "label": "Valid",
+   "default": "1"
+  },
+  {
+   "fieldname": "duress",
+   "fieldtype": "Int",
+   "label": "Duress",
+   "default": "0"
+  },
+  {
+   "fieldname": "size",
+   "fieldtype": "Int",
+   "label": "Size (bytes)"
+  },
+  {
+   "fieldname": "checksum",
+   "fieldtype": "Data",
+   "label": "Checksum",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "template_file",
+   "fieldtype": "Attach",
+   "label": "Template",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "source_terminal",
+   "fieldtype": "Link",
+   "label": "Source Terminal",
+   "options": "Attendance Terminal"
+  },
+  {
+   "fieldname": "observed_generation",
+   "fieldtype": "Int",
+   "label": "Observed Generation",
+   "read_only": 1,
+   "hidden": 1,
+   "description": "The device generation this capture proves. A wipe bumps the generation and makes older captures no longer evidence for that unit."
+  },
+  {
+   "fieldname": "captured_on",
+   "fieldtype": "Datetime",
+   "label": "Captured On"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-26 06:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Attendance Ops",
+ "name": "Employee Biometric Template",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "permlevel": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "search_fields": "employee,pin,checksum",
+ "title_field": "employee"
+}

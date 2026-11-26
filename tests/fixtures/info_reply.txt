@@ -1,0 +1,1 @@
+~OK,FWVersion=ZAM230-NF50VA-Ver1.3.7,~Platform=ZAM230_TFT,~MaxUserCount=100,MaxFingerCount=100,MaxFaceCount=0,MultiBioDataSupport=0:1:0:0:0:0:0:0:0:0

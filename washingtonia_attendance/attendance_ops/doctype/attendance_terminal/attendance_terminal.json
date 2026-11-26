@@ -1,0 +1,368 @@
+{
+ "actions": [],
+ "autoname": "field:serial",
+ "creation": "2026-11-26 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "serial",
+  "terminal_name",
+  "site",
+  "unit",
+  "disabled",
+  "replacement_of",
+  "retired_on",
+  "sync_users",
+  "admin_pins",
+  "device_timezone",
+  "col_break_health",
+  "health_status",
+  "health_since",
+  "health_note",
+  "drift_seconds",
+  "last_contact",
+  "health_checked_on",
+  "last_event_at",
+  "pending_commands",
+  "held_events",
+  "sec_caps",
+  "firmware_version",
+  "device_model",
+  "platform",
+  "brand",
+  "ip_address",
+  "mac_address",
+  "max_users",
+  "supported_biometrics",
+  "multibio_support",
+  "fp_major",
+  "user_dialect",
+  "template_dialect",
+  "modality_codes",
+  "sec_cursors",
+  "attlog_stamp",
+  "operlog_stamp",
+  "force_full_resync",
+  "device_generation",
+  "reprovisioned_on",
+  "offline_alerted_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "serial",
+   "fieldtype": "Data",
+   "label": "Serial",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "terminal_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "site",
+   "fieldtype": "Link",
+   "label": "Site",
+   "options": "Attendance Site",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "unit",
+   "fieldtype": "Data",
+   "label": "Unit",
+   "description": "A / B / gate 2 — which terminal at the site"
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled",
+   "default": "0",
+   "description": "Reject uploads and skip reconciliation for this terminal."
+  },
+  {
+   "fieldname": "replacement_of",
+   "fieldtype": "Link",
+   "label": "Replaces Terminal",
+   "options": "Attendance Terminal"
+  },
+  {
+   "fieldname": "retired_on",
+   "fieldtype": "Datetime",
+   "label": "Retired On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sync_users",
+   "fieldtype": "Check",
+   "label": "Sync Users",
+   "default": "1",
+   "description": "Push the employee roster to this terminal. Turn off for door/test units; 'Disabled' is the hard stop."
+  },
+  {
+   "fieldname": "admin_pins",
+   "fieldtype": "Data",
+   "label": "Reserved Admin PINs",
+   "description": "Comma-separated PINs that belong to the device itself (usually 1). Reconcile never creates, renames or demotes them."
+  },
+  {
+   "fieldname": "device_timezone",
+   "fieldtype": "Autocomplete",
+   "label": "Device Time Zone",
+   "options": "Asia/Qatar",
+   "default": "Asia/Qatar"
+  },
+  {
+   "fieldname": "col_break_health",
+   "fieldtype": "Column Break",
+   "label": "Col Break Health"
+  },
+  {
+   "fieldname": "health_status",
+   "fieldtype": "Select",
+   "label": "Health",
+   "options": "Unknown\nHealthy\nWarning\nOffline",
+   "default": "Unknown",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "health_since",
+   "fieldtype": "Datetime",
+   "label": "Health Since",
+   "read_only": 1
+  },
+  {
+   "fieldname": "health_note",
+   "fieldtype": "Small Text",
+   "label": "Health Note",
+   "read_only": 1
+  },
+  {
+   "fieldname": "drift_seconds",
+   "fieldtype": "Int",
+   "label": "Clock Drift (s)",
+   "read_only": 1,
+   "description": "Device clock minus arrival time, measured on realtime punches only."
+  },
+  {
+   "fieldname": "last_contact",
+   "fieldtype": "Datetime",
+   "label": "Last Contact",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "health_checked_on",
+   "fieldtype": "Datetime",
+   "label": "Last Health Sample",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_event_at",
+   "fieldtype": "Datetime",
+   "label": "Last Punch",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pending_commands",
+   "fieldtype": "Int",
+   "label": "Queued Commands",
+   "read_only": 1
+  },
+  {
+   "fieldname": "held_events",
+   "fieldtype": "Int",
+   "label": "Held Events",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_caps",
+   "fieldtype": "Section Break",
+   "label": "Observed Capabilities"
+  },
+  {
+   "fieldname": "firmware_version",
+   "fieldtype": "Data",
+   "label": "Firmware",
+   "read_only": 1
+  },
+  {
+   "fieldname": "device_model",
+   "fieldtype": "Data",
+   "label": "Model",
+   "read_only": 1
+  },
+  {
+   "fieldname": "platform",
+   "fieldtype": "Data",
+   "label": "Platform",
+   "read_only": 1
+  },
+  {
+   "fieldname": "brand",
+   "fieldtype": "Data",
+   "label": "Brand",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ip_address",
+   "fieldtype": "Data",
+   "label": "Last IP",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mac_address",
+   "fieldtype": "Data",
+   "label": "MAC",
+   "read_only": 1
+  },
+  {
+   "fieldname": "max_users",
+   "fieldtype": "Int",
+   "label": "Reported Max Users",
+   "read_only": 1
+  },
+  {
+   "fieldname": "supported_biometrics",
+   "fieldtype": "Data",
+   "label": "Reported Biometrics",
+   "read_only": 1
+  },
+  {
+   "fieldname": "multibio_support",
+   "fieldtype": "Data",
+   "label": "MultiBio Support",
+   "read_only": 1,
+   "hidden": 1,
+   "description": "Raw MultiBioDataSupport bitmap, echoed in the handshake."
+  },
+  {
+   "fieldname": "fp_major",
+   "fieldtype": "Int",
+   "label": "Fingerprint Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "user_dialect",
+   "fieldtype": "Select",
+   "label": "User Command Dialect",
+   "options": "\nNew\nClassic",
+   "description": "Blank = infer from firmware. Some units report the same firmware but accept only one user table; a -629/-1004 rejection is learned automatically."
+  },
+  {
+   "fieldname": "sec_cursors",
+   "fieldtype": "Section Break",
+   "label": "Upload Cursors"
+  },
+  {
+   "fieldname": "attlog_stamp",
+   "fieldtype": "Data",
+   "label": "ATTLOG Stamp",
+   "read_only": 1
+  },
+  {
+   "fieldname": "operlog_stamp",
+   "fieldtype": "Data",
+   "label": "OPERLOG Stamp",
+   "read_only": 1
+  },
+  {
+   "fieldname": "force_full_resync",
+   "fieldtype": "Check",
+   "label": "Force Full Resync",
+   "default": "0",
+   "description": "One-off: the next handshake asks the terminal for its whole history (stamps 0), then clears. Used after a wipe or re-provision."
+  },
+  {
+   "fieldname": "reprovisioned_on",
+   "fieldtype": "Datetime",
+   "label": "Re-provisioned On",
+   "read_only": 1,
+   "hidden": 1,
+   "description": "Audit only. Claims are scoped by Device Generation, not this timestamp."
+  },
+  {
+   "fieldname": "template_dialect",
+   "fieldtype": "Select",
+   "label": "Template Command Dialect",
+   "options": "\nCamel\nLower",
+   "description": "Independent of the user dialect. Blank = CamelCase, the only unified form proven on this fleet; a -1 rejection learns Lower."
+  },
+  {
+   "fieldname": "modality_codes",
+   "fieldtype": "Data",
+   "label": "Modality Codes",
+   "read_only": 1,
+   "hidden": 1,
+   "description": "Machine copy of the reported biometric types, e.g. 1,8,9. Logic reads this, not the display label."
+  },
+  {
+   "fieldname": "device_generation",
+   "fieldtype": "Int",
+   "label": "Device Generation",
+   "default": "1",
+   "read_only": 1,
+   "description": "Claims from an older generation are ignored. Bumped by Re-provision and by the v1_1 migration."
+  },
+  {
+   "fieldname": "offline_alerted_on",
+   "fieldtype": "Datetime",
+   "label": "Offline Alerted On",
+   "hidden": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-26 16:25:00.000000",
+ "modified_by": "Administrator",
+ "module": "Attendance Ops",
+ "name": "Attendance Terminal",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "title_field": "terminal_name",
+ "search_fields": "serial,terminal_name,site"
+}

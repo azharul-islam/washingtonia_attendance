@@ -1,0 +1,1 @@
+USER PIN=1 Name=Test Enroller Privilege=14 Card=0

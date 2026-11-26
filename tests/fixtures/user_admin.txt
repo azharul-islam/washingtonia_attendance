@@ -1,0 +1,1 @@
+user uid=1	cardno=1001	pin=1	password=483920	group=1	starttime=0	endtime=0	name=Terminal Admin	privilege=14	disable=0	verify=0

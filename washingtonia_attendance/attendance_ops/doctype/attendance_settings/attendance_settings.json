@@ -1,0 +1,176 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-11-26 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sec_poll",
+  "poll_delay",
+  "error_delay",
+  "trans_times",
+  "trans_interval",
+  "trans_flag",
+  "realtime",
+  "sec_health",
+  "offline_after_minutes",
+  "drift_tolerance_minutes",
+  "keep_events_days",
+  "sec_attendance",
+  "punch_state_policy",
+  "max_command_attempts",
+  "template_reassert_days"
+ ],
+ "fields": [
+  {
+   "fieldname": "sec_poll",
+   "fieldtype": "Section Break",
+   "label": "Polling"
+  },
+  {
+   "fieldname": "poll_delay",
+   "fieldtype": "Int",
+   "label": "Delay (s)",
+   "default": "10"
+  },
+  {
+   "fieldname": "error_delay",
+   "fieldtype": "Int",
+   "label": "Error Delay (s)",
+   "default": "30"
+  },
+  {
+   "fieldname": "trans_times",
+   "fieldtype": "Data",
+   "label": "Trans Times",
+   "default": "00:00;14:05"
+  },
+  {
+   "fieldname": "trans_interval",
+   "fieldtype": "Int",
+   "label": "Trans Interval",
+   "default": "1"
+  },
+  {
+   "fieldname": "trans_flag",
+   "fieldtype": "Data",
+   "label": "Trans Flag",
+   "default": "TransData AttLog OpLog AttPhoto EnrollUser ChgUser EnrollFP ChgFP UserPic"
+  },
+  {
+   "fieldname": "realtime",
+   "fieldtype": "Check",
+   "label": "Realtime",
+   "default": "1"
+  },
+  {
+   "fieldname": "sec_health",
+   "fieldtype": "Section Break",
+   "label": "Health"
+  },
+  {
+   "fieldname": "offline_after_minutes",
+   "fieldtype": "Int",
+   "label": "Offline After (min)",
+   "default": "20"
+  },
+  {
+   "fieldname": "drift_tolerance_minutes",
+   "fieldtype": "Int",
+   "label": "Clock Tolerance (min)",
+   "default": "15"
+  },
+  {
+   "fieldname": "keep_events_days",
+   "fieldtype": "Int",
+   "label": "Keep Applied Events (days)",
+   "default": "90"
+  },
+  {
+   "fieldname": "keep_commands_days",
+   "fieldtype": "Int",
+   "label": "Keep Commands (days)",
+   "default": "90"
+  },
+  {
+   "fieldname": "sec_attendance",
+   "fieldtype": "Section Break",
+   "label": "Attendance"
+  },
+  {
+   "fieldname": "punch_state_policy",
+   "fieldtype": "Select",
+   "label": "Punch State",
+   "options": "Ignore\nRecord",
+   "default": "Ignore",
+   "description": "Ignore keeps HRMS on first-in/last-out. Record writes the device's IN/OUT flag, which is only safe if every Shift Type uses it."
+  },
+  {
+   "fieldname": "require_biometric_consent",
+   "fieldtype": "Check",
+   "label": "Require Biometric Consent",
+   "default": "0",
+   "description": "Hold template capture until an active Biometric Consent exists."
+  },
+  {
+   "fieldname": "max_command_attempts",
+   "fieldtype": "Int",
+   "label": "Max Command Attempts",
+   "default": "5"
+  },
+  {
+   "fieldname": "max_event_attempts",
+   "fieldtype": "Int",
+   "label": "Max Event Attempts",
+   "default": "10"
+  },
+  {
+   "fieldname": "template_reassert_days",
+   "fieldtype": "Int",
+   "label": "Template Re-assert Days",
+   "default": "7",
+   "description": "A template ack is a claim, not a read-back. Re-push it after this many days. 0 re-pushes on every convergence."
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-26 06:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Attendance Ops",
+ "name": "Attendance Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "issingle": 1
+}

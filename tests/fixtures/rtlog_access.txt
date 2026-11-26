@@ -1,0 +1,1 @@
+time=2026-11-25 19:33:00	pin=0	cardno=	event=206	inoutstatus=0	verifytype=200
