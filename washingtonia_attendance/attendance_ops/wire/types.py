@@ -53,6 +53,22 @@ class Modality:
 
 	LABELS = {FINGERPRINT: "fingerprint", FACE: "face", PALM: "palm", 2: "card", 3: "password"}
 
+	# ``verifytype`` on a punch record. It is a different table from the
+	# template modality above: the same fleet reports a palm punch as 25 while
+	# the template is type 8, which is why the two maps are separate. Evidence:
+	# on 2026-11-27 a palm punch recorded verifytype=25 and the same person's
+	# fingerprint recorded 1.
+	PUNCH_METHODS = {
+		1: "Fingerprint",
+		2: "Fingerprint",
+		3: "Password",
+		4: "Card",
+		8: "Palm",
+		9: "Face",
+		15: "Face",
+		25: "Palm",
+	}
+
 
 @dataclass(frozen=True)
 class Event:

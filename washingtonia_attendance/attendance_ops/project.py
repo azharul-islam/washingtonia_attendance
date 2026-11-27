@@ -25,17 +25,9 @@ from frappe.utils import add_to_date, get_datetime, now_datetime
 
 from . import identity
 from .system import as_system_user
+from .wire.types import Modality
 
-VERIFY_LABELS = {
-	"1": "Fingerprint",
-	"2": "Fingerprint",
-	"3": "Password",
-	"4": "Card",
-	"9": "Face",
-	"15": "Face",
-	"25": "Face",
-	"8": "Palm",
-}
+VERIFY_LABELS = {str(code): label for code, label in Modality.PUNCH_METHODS.items()}
 
 EVENT_FIELDS = [
 	"name",

@@ -1,0 +1,250 @@
+{
+ "creation": "2026-11-27 00:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "clock",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Attendance",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Daily",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Punches",
+   "link_count": 0,
+   "onboard": 1,
+   "type": "Link",
+   "link_to": "attendance-ops",
+   "link_type": "Page",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Site Presence",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Link",
+   "link_to": "Site Presence",
+   "link_type": "Report",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Attendance Exceptions",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Link",
+   "link_to": "Attendance Exceptions",
+   "link_type": "Report",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Attendance Reconciliation",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Link",
+   "link_to": "Attendance Reconciliation",
+   "link_type": "Report",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Leavers Still Enrolled",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Link",
+   "link_to": "Leavers Still Enrolled",
+   "link_type": "Report",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Fleet Health",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Link",
+   "link_to": "Fleet Health",
+   "link_type": "Report",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Attendance Site",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Link",
+   "link_to": "Attendance Site",
+   "link_type": "DocType",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Attendance Terminal",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Link",
+   "link_to": "Attendance Terminal",
+   "link_type": "DocType",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Attendance Settings",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Link",
+   "link_to": "Attendance Settings",
+   "link_type": "DocType",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Advanced",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Punch log",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Link",
+   "link_to": "Attendance Event",
+   "link_type": "DocType",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Device messages",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Link",
+   "link_to": "Terminal Command",
+   "link_type": "DocType",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "People seen on devices",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Link",
+   "link_to": "Terminal User",
+   "link_type": "DocType",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Stored fingerprints and palms",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Link",
+   "link_to": "Employee Biometric Template",
+   "link_type": "DocType",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Biometric consent forms",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Link",
+   "link_to": "Biometric Consent",
+   "link_type": "DocType",
+   "dependencies": ""
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Connection history",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Link",
+   "link_to": "Terminal Health Log",
+   "link_type": "DocType",
+   "dependencies": ""
+  }
+ ],
+ "modified": "2026-11-27 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Attendance Ops",
+ "name": "Attendance",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "HR Manager"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 1.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "label": "Punches",
+   "link_to": "attendance-ops",
+   "type": "Page"
+  },
+  {
+   "color": "Green",
+   "label": "Site Presence",
+   "link_to": "Site Presence",
+   "type": "Report"
+  },
+  {
+   "color": "Orange",
+   "label": "Attendance Exceptions",
+   "link_to": "Attendance Exceptions",
+   "type": "Report"
+  },
+  {
+   "color": "Grey",
+   "label": "Attendance Terminal",
+   "link_to": "Attendance Terminal",
+   "type": "DocType"
+  }
+ ],
+ "charts": [],
+ "content": "[{\"id\": \"aohead\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Attendance</b></span>\", \"col\": 12}}, {\"id\": \"aos1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Punches\", \"col\": 3}}, {\"id\": \"aos2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Site Presence\", \"col\": 3}}, {\"id\": \"aos3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Attendance Exceptions\", \"col\": 3}}, {\"id\": \"aos4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Attendance Terminal\", \"col\": 3}}, {\"id\": \"aoc1\", \"type\": \"card\", \"data\": {\"card_name\": \"Daily\", \"col\": 7}}, {\"id\": \"aoc2\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 5}}, {\"id\": \"aoc3\", \"type\": \"card\", \"data\": {\"card_name\": \"Advanced\", \"col\": 12}}]",
+ "title": "Attendance"
+}

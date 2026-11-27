@@ -420,10 +420,11 @@ def query_attlog(start: datetime, end: datetime) -> CommandPlan:
 def query_biodata(pin: str, modality: int) -> CommandPlan:
 	"""Ask one terminal for one person's stored template.
 
-	``DATA QUERY BIODATA`` is the only form that returned a palm on this fleet.
-	The reply arrives asynchronously at ``/iclock/querydata?type=BIODATA`` — not
-	at ``/cdata``. A command ack only proves the query was accepted, not that a
-	template was returned.
+	``DATA QUERY BIODATA`` is the only form that returned a template on this
+	fleet — including a fingerprint, which arrives as ``BIODATA Type=1`` even
+	though the device also has a ``FINGERTMP`` table. The reply is asynchronous:
+	it comes to ``/iclock/querydata?type=BIODATA``, not ``/cdata``. A command ack
+	only proves the query was accepted, not that a template was returned.
 	"""
 	return CommandPlan((f"DATA QUERY BIODATA Type={int(modality)}\tPIN={_safe(pin, 'pin')}",))
 

@@ -17,7 +17,7 @@ add_to_apps_screen = [
 	{
 		"name": "washingtonia_attendance",
 		"title": "Attendance",
-		"route": "/desk/attendance-terminal",
+		"route": "/desk/attendance",
 	}
 ]
 

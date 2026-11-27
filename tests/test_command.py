@@ -255,6 +255,14 @@ class TestTemplateQuery(unittest.TestCase):
 		with self.assertRaises(ValueError):
 			wire.query_biodata("2\tPIN=3", 8)
 
+	def test_fingerprint_query_uses_biodata_type_one(self):
+		# Recorded 2026-11-27: the terminal returned a stored fingerprint as
+		# ``BIODATA Pin=2 No=7 Type=1`` in answer to exactly this line.
+		self.assertEqual(
+			line(wire.query_biodata("2", 1)),
+			"DATA QUERY BIODATA Type=1\tPIN=2",
+		)
+
 
 class TestUserPlan(unittest.TestCase):
 	def test_missing_user_is_enrolled(self):

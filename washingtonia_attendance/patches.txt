@@ -2,3 +2,4 @@
 
 [post_model_sync]
 washingtonia_attendance.patches.v1_1_protocol
+washingtonia_attendance.patches.v1_2_ui

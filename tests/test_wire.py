@@ -78,6 +78,15 @@ class TestPunchParsing(unittest.TestCase):
 		self.assertEqual(len(broken), 1)
 
 
+class TestVerifyCodes(unittest.TestCase):
+	def test_a_palm_punch_is_palm_not_face(self):
+		# Recorded 2026-11-27: a palm punch reported verifytype=25 while the same
+		# person's fingerprint reported 1. The template modality for palm is 8, so
+		# the punch and template maps are deliberately separate.
+		self.assertEqual(wire.Modality.PUNCH_METHODS[25], "Palm")
+		self.assertEqual(wire.Modality.PUNCH_METHODS[1], "Fingerprint")
+
+
 class TestUserParsing(unittest.TestCase):
 	def test_device_name_with_a_space_is_preserved(self):
 		batch = wire.parse_upload("tabledata", fixture("user_tabledata.txt"), tablename="user")

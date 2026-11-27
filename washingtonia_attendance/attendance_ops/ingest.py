@@ -30,6 +30,7 @@ from frappe.utils import add_to_date, now_datetime
 from frappe.utils.file_manager import save_file
 
 from . import commands, wire
+from .system import as_system_user
 from .wire.ops import DESTRUCTIVE_OPS, USER_OPS, Op
 from .wire.parse import scrub
 from .wire.types import Kind, Table
@@ -210,6 +211,8 @@ def _store_events(terminal_doc, batch: wire.Batch, now: datetime) -> tuple[int, 
 
 	for event, key in zip(batch.events, keys):
 		if key in seen:
+			if event.kind is Kind.TEMPLATE:
+				_repair_template(key, event, terminal_doc)
 			held += 1  # a resend of a record we already hold still counts as held
 			continue
 
@@ -313,20 +316,66 @@ def _payload_json(payload: dict, key: str) -> str:
 	return encoded
 
 
+def _repair_template(key: str, event, terminal_doc) -> None:
+	"""Complete a capture whose bytes failed to save the first time.
+
+	A template is identified by its bytes, so the device's answer to a re-pull is
+	an exact duplicate of the event that failed to write its file. Dropping it as
+	a resend makes the failure permanent: the original row says "the bytes
+	existed but were not saved", and a new row can never share its identity.
+	Save the file onto the existing event and let projection retry it.
+	"""
+	stored = frappe.db.get_value("Attendance Event", key, "payload")
+	try:
+		payload = json.loads(stored or "{}")
+	except ValueError:  # noqa: WA005 - an unreadable payload cannot be repaired; the event stays held
+		return
+	if not payload.get("save_error"):
+		return
+	blob = (event.payload or {}).get("tmp") or ""
+	if not blob:
+		return
+	file_url = _save_template_file(key, payload, blob)
+	if not file_url:
+		return
+	payload.pop("save_error", None)
+	payload["file_url"] = file_url
+	frappe.db.set_value(
+		"Attendance Event",
+		key,
+		{"payload": json.dumps(payload), "status": "recorded", "reason": "", "attempts": 0},
+		update_modified=False,
+	)
+	# The projection is a separate job; the caller's commit covers this write.
+	_queue_projection(terminal_doc.name)
+
+
 def _save_template_file(key: str, payload: dict, blob: str) -> str:
-	"""Write the template once, privately, and return its URL (or "")."""
+	"""Write the template once, privately, and return its URL (or "").
+
+	The File write needs a system identity: device requests are Guest, and
+	``save_file`` is permission-checked, so under Guest every capture was held
+	as "template file could not be saved". Scoped here rather than in the
+	renderer so the caller's session is untouched.
+	"""
 	try:
 		content = base64.b64decode(blob + "=" * (-len(blob) % 4))
-		saved = save_file(
-			f"{key[:16]}-{payload.get('modality')}-{payload.get('slot')}-{payload.get('index')}.dat",
-			content,
-			"Attendance Event",
-			key,
-			is_private=True,
-		)
+		with as_system_user():
+			saved = save_file(
+				f"{key[:16]}-{payload.get('modality')}-{payload.get('slot')}-{payload.get('index')}.dat",
+				content,
+				"Attendance Event",
+				key,
+				is_private=True,
+			)
 		return saved.file_url
 	except Exception:
-		frappe.log_error(title="Attendance: template file not saved", message=f"event={key}")
+		# Keep the traceback: the bare event key made a permission failure look
+		# like a missing payload on 2026-11-27.
+		frappe.log_error(
+			title="Attendance: template file not saved",
+			message=f"event={key}\n{frappe.get_traceback()}",
+		)
 		return ""
 
 

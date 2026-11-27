@@ -297,9 +297,23 @@ def _review_checks(employee: str) -> dict:
 	finally:
 		frappe.set_user(original)
 
-	# 2. No secret material survives anywhere in the event log.
+	# 2. No secret material survives anywhere in the event log — and the capture
+	#    is made by a Guest request, which is how a device actually uploads it.
+	#    Saving the template file needs a system identity; running this as the
+	#    bench user hid that failure until a live pull held every capture.
 	ingest.store_upload(SERIAL, "tabledata", users, tablename="user")
-	ingest.store_upload(SERIAL, "tabledata", biodata, tablename="biodata")
+	original = frappe.session.user
+	frappe.set_user("Guest")
+	try:
+		response = _http_call(
+			"POST",
+			"/iclock/cdata",
+			{"SN": SERIAL, "table": "tabledata", "tablename": "biodata"},
+			biodata,
+		)
+		assert response.get_data(as_text=True) == "biodata=1", response.get_data(as_text=True)
+	finally:
+		frappe.set_user(original)
 	frappe.db.commit()  # noqa: WA008
 	rows = frappe.get_all("Attendance Event", filters={"terminal": SERIAL}, fields=["raw", "payload"], limit=200)
 	stored = " ".join((row.raw or "") + (row.payload or "") for row in rows)

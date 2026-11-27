@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import frappe
-from frappe.utils import nowdate
+from frappe.utils import add_to_date, now_datetime, nowdate
 
-from . import digest, identity, presence, provisioning, reconcile, wire
+from . import digest, identity, presence, provisioning, reconcile, shift_lookup, wire
 
 OPERATOR_ROLES = {"System Manager", "HR Manager"}
 
@@ -60,25 +60,104 @@ def _permitted_terminals() -> list[str] | None:
 	)
 
 
-@frappe.whitelist()
-def page_context() -> dict:
-	_guard()
-	filters = {}
-	permitted = _permitted_sites()
-	if permitted:
-		filters["site"] = ("in", permitted)
-	terminals = frappe.get_all(
+def _terminal_rows(permitted: list[str] | None) -> list[dict]:
+	"""Every terminal in scope, with what a device card needs."""
+	filters = {"site": ("in", permitted)} if permitted else {}
+	return frappe.get_all(
 		"Attendance Terminal",
 		filters=filters,
-		fields=["name", "terminal_name", "site", "health_status", "held_events", "pending_commands"],
+		fields=[
+			"name",
+			"terminal_name",
+			"site",
+			"unit",
+			"health_status",
+			"health_note",
+			"last_contact",
+			"drift_seconds",
+			"held_events",
+			"pending_commands",
+		],
 		order_by="site asc, unit asc",
 		limit=200,
 	)
+
+
+@frappe.whitelist()
+def page_context() -> dict:
+	_guard()
+	permitted = _permitted_sites()
 	return {
-		"terminals": terminals,
+		"terminals": _terminal_rows(permitted),
 		"default_company": frappe.defaults.get_user_default("Company")
 		or frappe.db.get_single_value("Global Defaults", "default_company"),
 		"next_pin": provisioning.next_free_pin(),
+	}
+
+
+@frappe.whitelist()
+def dashboard(site: str | None = None, terminal: str | None = None, hours=12, search: str | None = None) -> dict:
+	"""Recent punches, with their site and shift, for the landing view.
+
+	One query and one call: the page's first question is "who punched just now",
+	and it must not require understanding the event log to answer.
+	"""
+	_guard()
+	hours = min(max(int(hours or 12), 1), 24 * 14)
+	permitted = _permitted_sites()
+	if site and permitted and site not in permitted:
+		frappe.throw("Not permitted for this site", frappe.PermissionError)
+	if terminal:
+		_assert_terminals_permitted([terminal])
+
+	clauses = ["c.time >= %(start)s"]
+	values: dict = {"start": add_to_date(now_datetime(), hours=-hours), "limit": 300}
+	if site:
+		clauses.append("c.custom_attendance_site = %(site)s")
+		values["site"] = site
+	elif permitted:
+		clauses.append("c.custom_attendance_site in %(sites)s")
+		values["sites"] = tuple(permitted)
+	if terminal:
+		clauses.append("c.device_id = %(terminal)s")
+		values["terminal"] = terminal
+	if search:
+		clauses.append("(e.employee_name like %(q)s or c.employee like %(q)s)")
+		values["q"] = f"%{search}%"
+
+	rows = frappe.db.sql(  # noqa: WA001, WA004 - only static clauses are interpolated
+		f"""select c.name, c.employee, e.employee_name, c.time,
+		           c.custom_attendance_site as site, c.device_id,
+		           c.biometric_method, c.custom_clock_suspect, c.log_type
+		    from `tabEmployee Checkin` c
+		    left join `tabEmployee` e on e.name = c.employee
+		    where {" and ".join(clauses)}
+		    order by c.time desc, c.name desc
+		    limit %(limit)s""",
+		values,
+		as_dict=True,
+	)
+	labels = {
+		row.name: row.terminal_name or row.name
+		for row in frappe.get_all("Attendance Terminal", fields=["name", "terminal_name"], limit=0)
+	}
+	cache: dict = {}
+	for row in rows:
+		row["terminal"] = labels.get(row.device_id, row.device_id or "")
+		row["shift"] = shift_lookup.for_employee(row.employee, row.time, cache)
+
+	return {
+		"punches": rows,
+		"sites": frappe.get_all(
+			"Attendance Site",
+			filters={"name": ("in", permitted)} if permitted else None,
+			pluck="name",
+			order_by="name",
+			limit=200,
+		),
+		"terminals": _terminal_rows(permitted),
+		"window_hours": hours,
+		"generated_at": str(now_datetime()),
 	}
 
 
